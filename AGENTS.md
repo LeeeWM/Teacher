@@ -1,13 +1,29 @@
-# Lumen Learn — agent notes
+# Teacher 开发工作台
 
-Protocol source of truth: `src/protocol/actions.py`. Run tests with
-`.venv/bin/python -m pytest`; the server is `.venv/bin/uvicorn server.app:app`.
-Generated packages go to `output/` (git-ignored). Never add silent fallbacks to
-canned content: fail loudly or label the mode (`generation_mode`).
+用户在 Herdr 的 Teacher 主会话指挥开发。项目目录为 `D:\Teacher`。
 
-Repository scope: this repo holds the runnable system only. Course packages,
-lecture sources, design/decision docs, research and acceptance data live in the
-private companion repo `fakechris/lumen-learn-class`; mount its catalogs with
-`LUMEN_COURSES_ROOT` (colon-separated roots; the legacy `HK_COURSES_ROOT` is
-still accepted). `examples/courses/course_demo` is a
-synthetic fixture — do not replace it with real course content.
+## 分工
+
+- Codex Astra 是主负责人。把用户需求整理为设计，负责实现、测试、复核和交付。日常开发直接推进。
+- DeepSeek V4.1 Flash 是独立审查员。用户说“让 DS 看一下”，或主负责人遇到影响较大的设计取舍、费用边界、音画同步或难复现的问题时，可请它做一次针对性审查。简单修改由主负责人自行验证。
+- DS 以只读方式查看本次指定的方案、差异或测试证据。审查请求写清要回答的问题和预期行为。只给必要的材料，API 密钥不进入审查消息。
+- 主负责人逐条核实有影响的意见，决定采纳、修改或保留原设计，并把依据、验证结果和仍待验证的部分回报给用户。DS 的意见用于审查，产品目标由用户决定。
+
+## 在主会话里调用 DS
+
+1. 用 `alma lead status` 查看已关联的 **Teacher · DS 审查**。初次配置为 `#1`，后续使用已有审查会话。
+2. 用 `alma lead send "#1" "审查问题和必要背景"` 派发，再用 `alma lead wait "#1" --timeout 45s` 查看回复。需要核对原文时用 `alma lead read "#1" --limit 6`。
+3. 从 Herdr 以外操作时，先用 `alma herdr workspaces` 和 `alma herdr chats` 核对项目及主面板，再在上述命令中传入对应的 `--lead`。如果面板重建，先查已有审查会话再关联。
+
+## 已商定的首版方向
+
+- 浏览器打开本机课堂，使用 Lumen Learn 作为起点。一篇真实 Markdown 生成一节约十分钟的课，先审阅口播稿、板书、题目与材料出处，再配音。
+- Edge 晓晓作为首选语音候选，显式请求词边界，音频和时间标记一起缓存。用含中文、数字和公式的样课验证讲解、高亮、暂停与恢复。
+- 备课和答疑分别支持自选模型接口。每节课限制总调用预算和重试次数，已生成的课件可重复播放。
+- 数据、项目依赖和缓存优先放 D 盘。验证 Windows 盘符解析、模型配置和无网络时已保存课程的播放、图示、笔记与进度。
+
+## 开发与验收
+
+- 在独立、可验证的改动完成后创建本地 Git 提交。涉及行为变化时更新相应测试。交付前运行相关测试与真实入口，报告实际结果及跳过项。
+- 上游课堂协议在 `src/protocol/actions.py`，内置 `course_demo` 是合成测试材料。保留上游 MIT 许可与版本来源。学习记录、课件、凭据和虚拟环境留在 Git 之外。
+- 项目环境通过 `setup-env.cmd` 配置，用 `验收环境.cmd` 自检。环境验收由用户确认；确认后进入计划模式，先讨论 MVP，形成产品设计、技术方案与验收标准，待确定后再实现功能。
