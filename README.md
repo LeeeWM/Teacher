@@ -1,3 +1,19 @@
+# Teacher
+
+Teacher 基于 [Lumen Learn](https://github.com/fakechris/lumen-learn/tree/575bca4) 开发，首版目标是把一篇 Markdown 做成可在本机浏览器播放的互动课。仓库内置一节合成样课，首次验收无需 API 密钥。
+
+## Windows 快速开始
+
+1. 克隆本仓库到本机，安装 64 位 Python 3.13。
+2. 在项目目录双击 `setup-env.cmd` 安装依赖，再双击 `验收环境.cmd`。
+3. 看到 `CHECK PASSED` 后，打开 [本机课堂](http://127.0.0.1:8000/) 播放示例课。
+
+参见 [开发环境与验收](docs/开发环境.md) 和 [首版产品方案](docs/首版产品方案.md)。协作时从最新的 `main` 开个人分支，推送后开 PR，写清改动和验证结果。
+
+以下内容来自上游 Lumen Learn 的项目说明。
+
+---
+
 # Lumen Learn (Socratic Whiteboard / 苏格拉底互动白板)
 
 <p align="center">
